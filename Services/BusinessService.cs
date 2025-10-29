@@ -44,6 +44,7 @@ public class BusinessService
         return ShippingFlatRate;
     }
 
+
     public static decimal ApplyVipDiscount(decimal amount, bool isVip)
     {
         return isVip ? amount * VipDiscountPercent : 0;
@@ -58,20 +59,52 @@ public class BusinessService
         return 0;
     }
 
-    public static string ValidateProduct(string name, decimal price, int stock)
+    public static void ValidateProduct(string name, decimal price, int stock)
     {
         if (string.IsNullOrWhiteSpace(name))
-            return "Product name is required";
+            throw new Exception("Product name is required");
         if (name.Length < 3)
-            return "Product name must be at least 3 characters";
+            throw new Exception("Product name must be at least 3 characters");
         if (price <= 0)
-            return "Price must be greater than zero";
+            throw new Exception("Price must be greater than zero");
         if (price > 100000)
-            return "Price cannot exceed $100,000";
+            throw new Exception("Price cannot exceed $100,000");
         if (stock < 0)
-            return "Stock cannot be negative";
-        return "OK";
+            throw new Exception("Stock cannot be negative");
     }
+
+    public static void ValidateOrder(int customerId, List<OrderItemRequest> items, string ShippingAddress)
+    {
+        if (customerId <= 0)
+        {
+            throw new Exception("Customer ID is required");
+        }
+        if (items == null || items.Count == 0)
+        {
+            throw new Exception("Order must have at least one item");
+        }
+        if (string.IsNullOrWhiteSpace(ShippingAddress))
+        {
+            throw new Exception("Shipping address is required");
+        }
+    }
+
+    public static void ValidateCustomer(string Name, string email, string phone)
+    {
+        if (string.IsNullOrWhiteSpace(Name))
+            throw new Exception("Product name is required");
+
+        if (string.IsNullOrWhiteSpace(email))
+            throw new Exception("Email is required");
+
+        if (ValidateEmail(email)) ;
+
+        if (string.IsNullOrWhiteSpace(phone))
+            throw new Exception("Phone is required");
+
+        if (ValidatePhone(phone)) ;
+    }
+
 
     public static Customer? ProcessCustomerUpgrade(Customer customer)
     {
@@ -83,4 +116,9 @@ public class BusinessService
         return customer;
     }
 }
+
+
+
+
+
 

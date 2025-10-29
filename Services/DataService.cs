@@ -1,8 +1,9 @@
+using Unsolid.Interfaces;
 using Unsolid.Models;
 
 namespace Unsolid.Services;
 
-public class DataService
+public class DataService : IDataService
 {
     private static List<Product> _products = new List<Product>();
     private static List<Order> _orders = new List<Order>();
@@ -67,29 +68,17 @@ public class DataService
             MembershipType = "Gold"
         });
 
-        _customers.Add(new Models.Customer
-        {
-            Id = _customerIdCounter++,
-            Name = "Jane Smith",
-            Email = "jane@example.com",
-            Phone = "555-0102",
-            Address = "456 Oak Ave",
-            RegistrationDate = DateTime.Now.AddMonths(-2),
-            TotalOrders = 2,
-            TotalSpent = 450.00m,
-            IsVip = false,
-            MembershipType = "Regular"
-        });
+        
     }
 
-    public static Product? GetProduct(int id) => _products.FirstOrDefault(p => p.Id == id);
-    public static Customer? GetCustomer(int id) => _customers.FirstOrDefault(c => c.Id == id);
-    public static Order? GetOrder(int id) => _orders.FirstOrDefault(o => o.Id == id);
+    public  Product? GetProduct(int id) => _products.FirstOrDefault(p => p.Id == id);
+    public  Customer? GetCustomer(int id) => _customers.FirstOrDefault(c => c.Id == id);
+    public  Order? GetOrder(int id) => _orders.FirstOrDefault(o => o.Id == id);
     
-    public static List<Product> GetProducts() => _products.Where(p => p.IsActive).ToList();
-    public static List<Order> GetOrders() => _orders.ToList();
+    public List<Product> GetProducts() => _products.Where(p => p.IsActive).ToList();
+    public List<Order> GetOrders() => _orders.ToList();
     
-    public static void AddProduct(Product product)
+    public void AddProduct(Product product)
     {
         product.Id = _productIdCounter++;
         product.CreatedAt = DateTime.Now;
@@ -97,14 +86,14 @@ public class DataService
         _products.Add(product);
     }
 
-    public static void AddCustomer(Customer customer)
+    public void AddCustomer(Customer customer)
     {
         customer.Id = _customerIdCounter++;
         customer.RegistrationDate = DateTime.Now;
         _customers.Add(customer);
     }
 
-    public static void AddOrder(Order order)
+    public void AddOrder(Order order)
     {
         order.Id = _orderIdCounter++;
         order.OrderDate = DateTime.Now;
